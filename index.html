@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #ffc0cb;
+    overflow: hidden;
+}
+
+/* PHOTO CUTOUTS */
+.photo {
+    position: absolute;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    object-fit: cover;
+}
+
+/* INDIVIDUAL POSITIONS */
+#p1 { top: 20px; left: 20px; width: 160px; height: 220px; }
+#p2 { top: 40px; right: 30px; width: 180px; height: 240px; }
+#p3 { bottom: 30px; left: 40px; width: 200px; height: 260px; }
+#p4 { bottom: 20px; right: 50px; width: 170px; height: 230px; }
+#p5 { top: 160px; left: 220px; width: 140px; height: 190px; }
+#p6 { top: 180px; right: 230px; width: 150px; height: 200px; }
+#p7 { bottom: 180px; left: 180px; width: 130px; height: 180px; }
+#p8 { bottom: 160px; right: 190px; width: 160px; height: 210px; }
+
+/* CENTER CARD */
+.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    width: 80%;
+    max-width: 420px;
+    z-index: 5;
+}
+
+button {
+    padding: 15px 28px;
+    font-size: 1.2rem;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yes {
+    background: #ff4d88;
+    color: white;
+}
+
+#no {
+    background: gray;
+    color: white;
+    position: absolute;
+}
+
+/* FINAL SCREEN */
+#final {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: url("hellokitty.jpg") center/cover no-repeat;
+}
+
+.final-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 25px;
+    max-width: 420px;
+    animation: fade 2s ease;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translate(-50%, -60%);}
+    to {opacity: 1; transform: translate(-50%, -50%);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="song" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PHOTOS -->
+<img src="img1.jpeg" class="photo" id="p1">
+<img src="img2.jpeg" class="photo" id="p2">
+<img src="img3.jpeg" class="photo" id="p3">
+<img src="img4.jpeg" class="photo" id="p4">
+<img src="img5.jpeg" class="photo" id="p5">
+<img src="img6.jpeg" class="photo" id="p6">
+<img src="img7.jpeg" class="photo" id="p7">
+<img src="img8.jpeg" class="photo" id="p8">
+
+<!-- FIRST SCREEN -->
+<div class="center" id="main">
+  <h2>Will you be my Valentine? ❤️</h2>
+  <button id="yes">YES ❤️</button>
+  <button id="no">NO 😢</button>
+</div>
+
+<!-- FINAL SCREEN -->
+<div id="final">
+  <div class="final-box">
+    <h2>Congratulations 🎉</h2>
+    <p><b>(To me)</b><br>I am your Valentine ❤️</p>
+    <p>
+      ⏰ <b>Time:</b> I'll wait for you whenever you get ready 🥰<br>
+      👗 <b>Dress code:</b> Your smile<br><br>
+      ⚠️ <b>Warning:</b><br>
+      Looking too cute or sexy may cause extra hugs and kisses ❤️
+    </p>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const song = document.getElementById("song");
+
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * 200 + "px";
+    noBtn.style.top = Math.random() * 200 + "px";
+});
+
+yesBtn.onclick = () => {
+    document.getElementById("main").style.display = "none";
+    document.getElementById("final").style.display = "block";
+    song.play(); // MUSIC STARTS HERE 🎵
+};
+</script>
+
+</body>
+</html>
